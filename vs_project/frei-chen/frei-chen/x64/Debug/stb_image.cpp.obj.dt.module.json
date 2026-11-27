@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "frei-chen\\x64\\Debug\\stb_image.obj",
+            "outputs": [
+                "frei-chen\\x64\\Debug\\stb_image.cpp.obj.dt.module.json",
+                "frei-chen\\x64\\Debug\\stb_image.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -199,21 +199,21 @@ void draw_arrow(image_mat image_map, int x0, int y0, int x1, int y1)
     /* Направление линии */
     float angle = atan2f((float)(y1 - y0), (float)(x1 - x0));
 
-    int arrow_length = 5;
-    float arrow_angle = 0.7f;
+//     int arrow_length = 5;
+//     float arrow_angle = 0.7f;
 
-    /* Левая часть наконечника */
-    int ax1 = x1 - (int)(cosf(angle + arrow_angle) * arrow_length);
+//     /* Левая часть наконечника */
+//     int ax1 = x1 - (int)(cosf(angle + arrow_angle) * arrow_length);
 
-    int ay1 = y1 - (int)(sinf(angle + arrow_angle) * arrow_length);
+//     int ay1 = y1 - (int)(sinf(angle + arrow_angle) * arrow_length);
 
-    /* Правая часть наконечника */
-    int ax2 = x1 - (int)(cosf(angle - arrow_angle) * arrow_length);
+//     /* Правая часть наконечника */
+//     int ax2 = x1 - (int)(cosf(angle - arrow_angle) * arrow_length);
 
-    int ay2 = y1 - (int)(sinf(angle - arrow_angle) * arrow_length);
+//     int ay2 = y1 - (int)(sinf(angle - arrow_angle) * arrow_length);
 
-    draw_line(image_map, x1, y1, ax1, ay1);
-    draw_line(image_map, x1, y1, ax2, ay2);
+//     draw_line(image_map, x1, y1, ax1, ay1);
+//     draw_line(image_map, x1, y1, ax2, ay2);
 }
 
 
@@ -300,6 +300,7 @@ void operator_frei_chen(image_mat image_src, image_mat image_dst_edge, image_mat
             // градиент (y вверх, как в create_map_direction)
             float gx = -s[1];
             float gy =  s[0];
+            
             angle_frei_chen[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
         }
     }
@@ -346,7 +347,7 @@ int main(void)
 
         // Сохранение резульата
         if (stbi_write_png(save_path,
-            line_frei_chen->width, line_frei_chen->height, line_frei_chen->cn, line_frei_chen->data, line_frei_chen->width * line_frei_chen->cn)) 
+            direction_map->width, direction_map->height, direction_map->cn, direction_map->data, direction_map->width * direction_map->cn)) 
         {
             printf("\nSuccessfully saved: %s\n", save_path);
         }

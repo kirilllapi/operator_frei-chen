@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "frei-chen\\x64\\Debug\\stb_image.obj",
+            "outputs": [
+                "frei-chen\\x64\\Debug\\stb_image.h_767F84AD3225B5D2.ifc.dt.module.json",
+                "frei-chen\\x64\\Debug\\stb_image.h_767F84AD3225B5D2.ifc.dt.d.json",
+                "frei-chen\\x64\\Debug\\stb_image.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\vebst\\Desktop\\Радик\\Магистратура\\1 СЕМЕСТР\\КУРСАЧ\\operator_frei-chen\\vs_project\\frei-chen\\stb_image.h",
+                    "source-path": "c:\\users\\vebst\\desktop\\радик\\магистратура\\1 семестр\\курсач\\operator_frei-chen\\vs_project\\frei-chen\\stb_image.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
