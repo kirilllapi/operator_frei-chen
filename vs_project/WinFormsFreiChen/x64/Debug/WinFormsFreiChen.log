@@ -1,4 +1,16 @@
 ﻿  MyForm.cpp
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1260,29): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1262,30): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1298,29): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1300,30): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
 C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.cpp(8,6): warning C4829: Possibly incorrect parameters to function main. Consider 'int main(Platform::Array<Platform::String^>^ argv)'
   MyForm.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
   WinFormsFreiChen.vcxproj -> C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\WinFormsFreiChen.exe

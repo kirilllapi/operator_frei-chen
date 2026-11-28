@@ -194,16 +194,6 @@ static void seq_draw_line(image_mat image_map, int x0, int y0, int x1, int y1)
 }
 
 
-void draw_arrow(image_mat image_map, int x0, int y0, int x1, int y1)
-{
-    /* Основная линия */
-    seq_draw_line(image_map, x0, y0, x1, y1);
-
-    /* Направление линии */
-    float angle = atan2f((float)(y1 - y0), (float)(x1 - x0));
-}
-
-
 void create_map_direction(image_mat image_map, double* angle_frei_chen)
 {
     unsigned int width = image_map->width;
@@ -223,8 +213,6 @@ void create_map_direction(image_mat image_map, double* angle_frei_chen)
 
             int x2 = x1 + (int)(cos(angle) * length);
             int y2 = y1 - (int)(sin(angle) * length);
-
-            draw_arrow(image_map, x1, y1, x2, y2);
         }
     }
 }
