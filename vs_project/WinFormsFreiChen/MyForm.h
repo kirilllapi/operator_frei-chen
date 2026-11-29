@@ -692,8 +692,8 @@ namespace $safeprojectname$ {
 					if (stat_edge > 1.0f) stat_edge = 1.0f;
 					if (stat_line > 1.0f) stat_line = 1.0f;
 
-					image_dst_edge_mat->data[y * width + x] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[y * width + x] = (int)(stat_line * 255.0f);
+					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
+					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
 
 					// градиент
 					gx = -s[1];
@@ -752,8 +752,8 @@ namespace $safeprojectname$ {
 					if (stat_edge > 1.0f) stat_edge = 1.0f;
 					if (stat_line > 1.0f) stat_line = 1.0f;
 
-					image_dst_edge_mat->data[y * width + x] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[y * width + x] = (int)(stat_line * 255.0f);
+					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
+					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
 
 					// градиент
 					gx = -s[1];
@@ -812,8 +812,8 @@ namespace $safeprojectname$ {
 					if (stat_edge > 1.0f) stat_edge = 1.0f;
 					if (stat_line > 1.0f) stat_line = 1.0f;
 
-					image_dst_edge_mat->data[y * width + x] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[y * width + x] = (int)(stat_line * 255.0f);
+					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
+					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
 
 					// градиент
 					gx = -s[1];
