@@ -1,0 +1,37 @@
+﻿  Compiling CUDA source file freiChen.cu...
+  Compiling CUDA source file mapDirection.cu...
+  
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe" -gencode=arch=compute_75,code=\"sm_75,compute_75\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64" -x cu   -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include"  -G   --keep-dir x64\Debug  -maxrregcount=0     --machine 64 --compile  -g  -D_DEBUG -DCUDAFREICHENOPERATOR_EXPORTS -D_WINDOWS -D_USRDLL -D_WINDLL -D_UNICODE -DUNICODE -Xcompiler "/EHsc /W3 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/Fdx64\Debug\vc145.pdb" -o "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\x64\Debug\freiChen.cu.obj" "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cu" 
+  
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe" -gencode=arch=compute_75,code=\"sm_75,compute_75\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64" -x cu   -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include"  -G   --keep-dir x64\Debug  -maxrregcount=0     --machine 64 --compile  -g  -D_DEBUG -DCUDAFREICHENOPERATOR_EXPORTS -D_WINDOWS -D_USRDLL -D_WINDLL -D_UNICODE -DUNICODE -Xcompiler "/EHsc /W3 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/Fdx64\Debug\vc145.pdb" -o "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\x64\Debug\mapDirection.cu.obj" "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cu" 
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cu(6): warning #1390-D: dllexport/dllimport conflict with "calculate_frei_chen" (declared at line 29 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cuh); dllexport assumed
+    extern "C" frei_chen_data* __cdecl calculate_frei_chen(frei_chen_data* data_operator)
+                                       ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cu(6): warning #1390-D: dllexport/dllimport conflict with "calculate_map_direction" (declared at line 24 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cuh); dllexport assumed
+    extern "C" map_direction_data* __cdecl calculate_map_direction(map_direction_data* data_map)
+                                           ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cu(6): warning #1390-D: dllexport/dllimport conflict with "calculate_frei_chen" (declared at line 29 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cuh); dllexport assumed
+    extern "C" frei_chen_data* __cdecl calculate_frei_chen(frei_chen_data* data_operator)
+                                       ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  freiChen.cu
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cu(6): warning #1390-D: dllexport/dllimport conflict with "calculate_map_direction" (declared at line 24 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cuh); dllexport assumed
+    extern "C" map_direction_data* __cdecl calculate_map_direction(map_direction_data* data_map)
+                                           ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  mapDirection.cu
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cu(6): warning C4273: 'calculate_map_direction': inconsistent dll linkage
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cu(6): warning C4273: 'calculate_frei_chen': inconsistent dll linkage
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\mapDirection.cuh(24): note: see previous definition of 'calculate_map_direction'
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CUDAFreiChenOperator\freiChen.cuh(29): note: see previous definition of 'calculate_frei_chen'
+  CUDAFreiChenOperator.vcxproj -> C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\CUDAFreiChenOperator.dll

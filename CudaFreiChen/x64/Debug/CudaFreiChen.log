@@ -1,0 +1,142 @@
+﻿  Compiling CUDA source file freiChen.cu...
+  Compiling CUDA source file kernel.cu...
+  
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe" -gencode=arch=compute_75,code=\"sm_75,compute_75\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64" -x cu   -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include"  -G   --keep-dir x64\Debug  -maxrregcount=0     --machine 64 --compile  -g  -DWIN32 -DWIN64 -D_DEBUG -D_CONSOLE -D_WINDLL -D_MBCS -Xcompiler "/EHsc /W3 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/Fdx64\Debug\vc145.pdb" -o "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\x64\Debug\freiChen.cu.obj" "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cu" 
+  
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe" -gencode=arch=compute_75,code=\"sm_75,compute_75\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64" -x cu   -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\include"  -G   --keep-dir x64\Debug  -maxrregcount=0     --machine 64 --compile  -g  -DWIN32 -DWIN64 -D_DEBUG -D_CONSOLE -D_WINDLL -D_MBCS -Xcompiler "/EHsc /W3 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/Fdx64\Debug\vc145.pdb" -o "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\x64\Debug\kernel.cu.obj" "C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu" 
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(178): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(181): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(184): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(187): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(192): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(196): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(199): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(202): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(206): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cu(5): warning #1390-D: dllexport/dllimport conflict with "calculate" (declared at line 24 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cuh); dllexport assumed
+    extern "C" void* __cdecl calculate(void* image)
+                             ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(178): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(181): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(184): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(187): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(192): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(196): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(199): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(202): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(206): warning #546-D: transfer of control bypasses initialization of:
+              variable "threads" (declared at line 209)
+              variable "blocks" (declared at line 210)
+        if (error != cudaSuccess) goto cleanup;
+                                  ^
+  
+  kernel.cu
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(210): warning C4533: initialization of 'blocks' is skipped by 'goto cleanup'
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(231): note: see declaration of 'cleanup'
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(178): note: jump to label 'cleanup' from here
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(209): warning C4533: initialization of 'threads' is skipped by 'goto cleanup'
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(231): note: see declaration of 'cleanup'
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\kernel.cu(178): note: jump to label 'cleanup' from here
+C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cu(5): warning #1390-D: dllexport/dllimport conflict with "calculate" (declared at line 24 of C:\Users\vebst\Desktop\╨рфшъ\╠рушёЄЁрЄєЁр\1 ╤┼╠┼╤╥╨\╩╙╨╤└╫\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cuh); dllexport assumed
+    extern "C" void* __cdecl calculate(void* image)
+                             ^
+  
+  Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+  
+  freiChen.cu
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cu(5): warning C4273: 'calculate': inconsistent dll linkage
+  C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\CudaFreiChen\freiChen.cuh(24): note: see previous definition of 'calculate'
+     Creating library C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\CudaFreiChen.lib and object C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\CudaFreiChen.exp
+  CudaFreiChen.vcxproj -> C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\CudaFreiChen.dll

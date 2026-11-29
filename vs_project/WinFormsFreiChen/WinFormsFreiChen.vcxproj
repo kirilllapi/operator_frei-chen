@@ -128,10 +128,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="image_mat.cpp" />
     <ClCompile Include="MyForm.cpp" />
     <ClCompile Include="log.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="image_mat.h" />
     <ClInclude Include="log.h" />
     <ClInclude Include="MyForm.h">
       <FileType>CppForm</FileType>

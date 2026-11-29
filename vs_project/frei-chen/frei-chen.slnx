@@ -3,6 +3,9 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="../WinFormsFreiChen/WinFormsFreiChen.vcxproj" Id="b715805a-96a3-4065-ba9c-374c049b3b5e" />
+  <Project Path="../CUDAFreiChenOperator/CUDAFreiChenOperator.vcxproj" Id="d1a52e89-0c6e-472c-bd5a-8c0e2c143fab" />
+  <Project Path="../WinFormsFreiChen/WinFormsFreiChen.vcxproj" Id="b715805a-96a3-4065-ba9c-374c049b3b5e">
+    <BuildDependency Project="../CUDAFreiChenOperator/CUDAFreiChenOperator.vcxproj" />
+  </Project>
   <Project Path="frei-chen.vcxproj" Id="21dbc7f0-33ae-499e-bdc5-2dc5f7b30214" />
 </Solution>
