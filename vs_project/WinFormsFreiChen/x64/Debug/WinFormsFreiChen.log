@@ -1,20 +1,59 @@
 ﻿  MyForm.cpp
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1809,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(415,7): warning C4101: 'p': unreferenced local variable
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1811,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(420,7): warning C4101: 'sx': unreferenced local variable
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1847,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(419,7): warning C4101: 'dx': unreferenced local variable
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1849,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(417,7): warning C4101: 'x1': unreferenced local variable
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1885,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(417,11): warning C4101: 'y1': unreferenced local variable
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1887,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(416,7): warning C4101: 'x': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(417,15): warning C4101: 'x2': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(416,10): warning C4101: 'y': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(421,14): warning C4101: 'e2': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(421,7): warning C4101: 'error': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(419,11): warning C4101: 'dy': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(417,19): warning C4101: 'y2': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(420,11): warning C4101: 'sy': unreferenced local variable
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1952,29): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1954,30): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1994,29): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1996,30): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2036,29): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file 'MyForm.cpp')
+  
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2038,30): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
 C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.cpp(8,6): warning C4829: Possibly incorrect parameters to function main. Consider 'int main(Platform::Array<Platform::String^>^ argv)'
