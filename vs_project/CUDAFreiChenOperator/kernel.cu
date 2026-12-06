@@ -13,11 +13,11 @@
 
 
 // Маски Frei-Chen в памяти GPU
-__constant__ float device_v[9][9];
+__constant__ float device_w[9][9];
 
 
 // Маски Frei-Chen на CPU
-static const float v[9][9] = {
+static const float w[9][9] = {
 
     // W1
     {
@@ -85,33 +85,33 @@ static const float v[9][9] = {
 
 
 // CUDA-ядро Frei-Chen
-__global__ void kernel_frei_chen(const unsigned char* src, unsigned char* dst_edge, unsigned char* dst_line, double* angle_image, int width, int height, float min_energy)
+__global__ void kernel_frei_chen(const unsigned char* image_src, unsigned char* image_edge, unsigned char* image_line, double* angles, int width, int height, float min_energy)
 {
     int x = blockIdx.x * blockDim.x + threadIdx.x;
     int y = blockIdx.y * blockDim.y + threadIdx.y;
     int z = threadIdx.z;
 
     extern __shared__ float s[];
-    
     float sk = 0.0f;
+    float b[9];
 
     if (x < width - 2 && y < height - 2)
     {
-        float b[9];
-
-        // Читаем окно 3x3
+        // чтение окна
+        #pragma unroll
         for (int i = 0; i < 3; i++)
         {
             for (int j = 0; j < 3; j++)
             {
-                b[i * 3 + j] = (float)src[(y + i) * width + (x + j)];
+                b[i * 3 + j] = (float)image_src[(y + i) * width + (x + j)];
             }
         }
 
-        // Свёртка с одной маской
+        // свертка с одной маской
+        #pragma unroll
         for (int n = 0; n < 9; n++)
         {
-            sk += device_v[z][n] * b[n];
+            sk += device_w[z][n] * b[n];
         }
 
         s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + z] = sk;
@@ -124,6 +124,7 @@ __global__ void kernel_frei_chen(const unsigned char* src, unsigned char* dst_ed
     {
         float total_energy = 0.0f;
 
+        #pragma unroll
         for (int k = 0; k < 9; k++)
         {
             total_energy += s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + k] * s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + k];
@@ -139,27 +140,26 @@ __global__ void kernel_frei_chen(const unsigned char* src, unsigned char* dst_ed
                             s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 6] * s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 6] +
                             s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 7] * s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 7];
 
-        float stat_edge = 0.0f;
-        float stat_line = 0.0f;
+        float F_edge = 0.0f;
+        float F_line = 0.0f;
 
         if (total_energy > min_energy)
         {
-            stat_edge = energy_edge / total_energy;
-            stat_line = energy_line / total_energy;
+            F_edge = energy_edge / total_energy;
+            F_line = energy_line / total_energy;
         }
 
-        if (stat_edge > 1.0f) stat_edge = 1.0f;
-        if (stat_line > 1.0f) stat_line = 1.0f;
+        if (F_edge > 1.0f) F_edge = 1.0f;
+        if (F_line > 1.0f) F_line = 1.0f;
 
-
-        dst_edge[(y + 1) * width + (x + 1)] = (unsigned char)(stat_edge * 255.0f);
-        dst_line[(y + 1) * width + (x + 1)] = (unsigned char)(stat_line * 255.0f);
+        image_edge[(y + 1) * width + (x + 1)] = (unsigned char)(F_edge * 255.0f);
+        image_line[(y + 1) * width + (x + 1)] = (unsigned char)(F_line * 255.0f);
 
         // Градиент и угол
         float gx = -s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 1];
         float gy = s[(threadIdx.y * blockDim.x + threadIdx.x) * 9 + 0];
 
-        angle_image[(y + 1) * width + (x + 1)] = (double)atan2f(gy, gx);
+        angles[(y + 1) * width + (x + 1)] = (double)atan2f(gy, gx);
     }
 }
 
@@ -182,8 +182,8 @@ __global__ void kernel_direction_map(unsigned char* image_map, const double* ang
 
     double angle = angles[y1 * width + x1];
 
-    int x2 = x1 + (int)(cos(angle) * length);
-    int y2 = y1 - (int)(sin(angle) * length);
+    int x2 = x1 + __double2int_rn(cos(angle) * length);
+    int y2 = y1 - __double2int_rn(sin(angle) * length);
 
     int dx = abs(x2 - x1);
     int dy = abs(y2 - y1);
@@ -221,7 +221,7 @@ __global__ void kernel_direction_map(unsigned char* image_map, const double* ang
 
 
 
-int cuda_create_map_direction(unsigned char* dstMapImage, double* angles, int width, int height, int threads_x, int threads_y, float* timerValueGPU)
+int cuda_create_map_direction(unsigned char* image_map, double* angles, int width, int height, int threads_x, int threads_y, float* timerValueGPU)
 {
 
     cudaEvent_t start, stop;
@@ -233,8 +233,8 @@ int cuda_create_map_direction(unsigned char* dstMapImage, double* angles, int wi
     size_t image_size = (size_t)width * height * sizeof(unsigned char);
     size_t angle_size = (size_t)width * height * sizeof(double);
 
-    unsigned char* dev_map = nullptr;
-    double* dev_angle = nullptr;
+    unsigned char* dev_image_map = nullptr;
+    double* dev_angles = nullptr;
 
     cudaError_t error = cudaSuccess;
 
@@ -245,30 +245,27 @@ int cuda_create_map_direction(unsigned char* dstMapImage, double* angles, int wi
     int count_y = (height - step) / step + 1;
 
     dim3 threads(threads_x, threads_y);
-    dim3 blocks(
-        (count_x + threads.x - 1) / threads.x,
-        (count_y + threads.y - 1) / threads.y
-    );
+    dim3 blocks((count_x + threads.x - 1) / threads.x, (count_y + threads.y - 1) / threads.y);
 
     // Сетка потоков
-    error = cudaMalloc((void**)&dev_map, image_size);
+    error = cudaMalloc((void**)&dev_image_map, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMalloc((void**)&dev_angle, angle_size);
+    error = cudaMalloc((void**)&dev_angles, angle_size);
     if (error != cudaSuccess) goto cleanup;
 
     // Инициализация карты чёрным цветом
-    error = cudaMemset(dev_map, 0, image_size);
+    error = cudaMemset(dev_image_map, 0, image_size);
     if (error != cudaSuccess) goto cleanup;
 
     // Копирование углов на GPU
-    error = cudaMemcpy(dev_angle, angles, angle_size, cudaMemcpyHostToDevice);
+    error = cudaMemcpy(dev_angles, angles, angle_size, cudaMemcpyHostToDevice);
     if (error != cudaSuccess) goto cleanup;
 
     cudaEventRecord(start, 0);
 
     // Построение карты направлений
-    kernel_direction_map <<<blocks, threads>>> (dev_map, dev_angle, width, height, count_x, count_y);
+    kernel_direction_map <<<blocks, threads>>> (dev_image_map, dev_angles, width, height, count_x, count_y);
 
     cudaEventRecord(stop, 0);
     cudaEventSynchronize(stop);
@@ -281,12 +278,12 @@ int cuda_create_map_direction(unsigned char* dstMapImage, double* angles, int wi
     if (error != cudaSuccess) goto cleanup;
 
     // Возвращаем карту направлений на CPU
-    error = cudaMemcpy(dstMapImage, dev_map, image_size, cudaMemcpyDeviceToHost);
+    error = cudaMemcpy(image_map, dev_image_map, image_size, cudaMemcpyDeviceToHost);
 
 cleanup:
 
-    if (dev_map != nullptr) cudaFree(dev_map);
-    if (dev_angle != nullptr) cudaFree(dev_angle);
+    if (dev_image_map != nullptr) cudaFree(dev_image_map);
+    if (dev_angles != nullptr) cudaFree(dev_angles);
 
     if (start != nullptr) cudaEventDestroy(start);
     if (stop != nullptr) cudaEventDestroy(stop);
@@ -296,8 +293,8 @@ cleanup:
 
 
 // Вычисления на GPU
-int cuda_operator_frei_chen(const unsigned char* srcImage, unsigned char* dstEdgeImage, unsigned char* dstLineImage, 
-                            double* angleImage, int width, int height, float min_energy, int threads_x, int threads_y, float* timerValueGPU)
+int cuda_operator_frei_chen(const unsigned char* image_src, unsigned char* image_edge, unsigned char* image_line, 
+                            double* angles, int width, int height, float min_energy, int threads_x, int threads_y, float* timerValueGPU)
 {
 
     cudaEvent_t start, stop;
@@ -308,53 +305,53 @@ int cuda_operator_frei_chen(const unsigned char* srcImage, unsigned char* dstEdg
     size_t image_size = (size_t)width * height * sizeof(unsigned char);
     size_t angle_size = (size_t)width * height * sizeof(double);
 
-    unsigned char* dev_src = nullptr;
-    unsigned char* dev_edge = nullptr;
-    unsigned char* dev_line = nullptr;
-    double* dev_angle = nullptr;
+    unsigned char* dev_image_src = nullptr;
+    unsigned char* dev_image_edge = nullptr;
+    unsigned char* dev_image_line = nullptr;
+    double* dev_angles = nullptr;
 
     cudaError_t error = cudaSuccess;
 
 	int threads_z = 9; // Количество масок Frei-Chen
     dim3 threads(threads_x, threads_y, threads_z);
-    dim3 grid((width - 2 + threads.x - 1) / threads.x,(height - 2 + threads.y - 1) / threads.y, 1);
+    dim3 blocks((width - 2 + threads.x - 1) / threads.x, (height - 2 + threads.y - 1) / threads.y, 1);
 
     size_t shared_size = threads_x * threads_y * threads_z * sizeof(float);
 
     // Выделение памяти GPU
-    error = cudaMalloc((void**)&dev_src, image_size);
+    error = cudaMalloc((void**)&dev_image_src, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMalloc((void**)&dev_edge, image_size);
+    error = cudaMalloc((void**)&dev_image_edge, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMalloc((void**)&dev_line, image_size);
+    error = cudaMalloc((void**)&dev_image_line, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMalloc((void**)&dev_angle, angle_size);
+    error = cudaMalloc((void**)&dev_angles, angle_size);
     if (error != cudaSuccess) goto cleanup;
 
     // Копирование исходного изображения
-    error = cudaMemcpy(dev_src, srcImage, image_size, cudaMemcpyHostToDevice);
+    error = cudaMemcpy(dev_image_src, image_src, image_size, cudaMemcpyHostToDevice);
     if (error != cudaSuccess) goto cleanup;
 
     // Инициализация выходных массивов
-    error = cudaMemset(dev_edge, 0, image_size);
+    error = cudaMemset(dev_image_edge, 0, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMemset(dev_line, 0, image_size);
+    error = cudaMemset(dev_image_line, 0, image_size);
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMemset(dev_angle, 0, angle_size);
+    error = cudaMemset(dev_angles, 0, angle_size);
     if (error != cudaSuccess) goto cleanup;
 
     // Копирование масок в память GPU
-    error = cudaMemcpyToSymbol(device_v, v, sizeof(v));
+    error = cudaMemcpyToSymbol(device_w, w, sizeof(w));
     if (error != cudaSuccess) goto cleanup;
   
     cudaEventRecord(start, 0);
 
-    kernel_frei_chen <<<grid, threads, shared_size>>> (dev_src, dev_edge, dev_line, dev_angle, width, height, min_energy);
+    kernel_frei_chen <<<blocks, threads, shared_size>>> (dev_image_src, dev_image_edge, dev_image_line, dev_angles, width, height, min_energy);
 
     cudaEventRecord(stop, 0);
     cudaEventSynchronize(stop);
@@ -367,22 +364,22 @@ int cuda_operator_frei_chen(const unsigned char* srcImage, unsigned char* dstEdg
     if (error != cudaSuccess) goto cleanup;
 
     // Возвращаем результаты на CPU
-    error = cudaMemcpy(dstEdgeImage, dev_edge, image_size, cudaMemcpyDeviceToHost);
+    error = cudaMemcpy(image_edge, dev_image_edge, image_size, cudaMemcpyDeviceToHost);
 
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMemcpy(dstLineImage, dev_line, image_size, cudaMemcpyDeviceToHost);
+    error = cudaMemcpy(image_line, dev_image_line, image_size, cudaMemcpyDeviceToHost);
 
     if (error != cudaSuccess) goto cleanup;
 
-    error = cudaMemcpy(angleImage, dev_angle, angle_size, cudaMemcpyDeviceToHost);
+    error = cudaMemcpy(angles, dev_angles, angle_size, cudaMemcpyDeviceToHost);
 
 cleanup:
 
-    if (dev_src != nullptr) cudaFree(dev_src);
-    if (dev_edge != nullptr) cudaFree(dev_edge);
-    if (dev_line != nullptr) cudaFree(dev_line);
-    if (dev_angle != nullptr) cudaFree(dev_angle);
+    if (dev_image_src != nullptr) cudaFree(dev_image_src);
+    if (dev_image_edge != nullptr) cudaFree(dev_image_edge);
+    if (dev_image_line != nullptr) cudaFree(dev_image_line);
+    if (dev_angles != nullptr) cudaFree(dev_angles);
 
     if (start != nullptr) cudaEventDestroy(start);
     if (stop != nullptr) cudaEventDestroy(stop);

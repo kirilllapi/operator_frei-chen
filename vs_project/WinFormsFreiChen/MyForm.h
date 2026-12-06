@@ -23,7 +23,7 @@ namespace $safeprojectname$ {
 	#define K_AVG 0.33333333f   // 1/3          W9
 
 
-	static const float v[9][9] = {
+	static const float w[9][9] = {
 
 		// W1 - ISOTROPIC AVERAGE GRADIENT
 		{
@@ -242,25 +242,13 @@ namespace $safeprojectname$ {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 	///////////////////////////////////////////// ALGORITHM ////////////////////////////////////////////
 	private:
 		float MIN_ENERGY = 800.0f;
 
 
 		   // ****************************** ORIGINAL SEQUENTIAL CREATE DIRECTION MAP **************************
-	private: void seq_create_map_direction(Bitmap^ image_map, double* angle_frei_chen)
+	private: void seq_create_map_direction(Bitmap^ image_map, double* angles)
 	{
 		unsigned int width = image_map->Width;
 		unsigned int height = image_map->Height;
@@ -268,17 +256,17 @@ namespace $safeprojectname$ {
 		int length = 2;
 		int step = 3;
 
-		for (unsigned int x = 0; x < width - 2; x += step)
+		for (unsigned int y = 0; y < height - 2; y += step)
 		{
-			for (unsigned int y = 0; y < height - 2; y += step)
+			for (unsigned int x = 0; x < width - 2; x += step)
 			{
-				int x1 = (int)x + 1;
-				int y1 = (int)y + 1;
+				int x1 = x + 1;
+				int y1 = y + 1;
 
-				double angle = angle_frei_chen[y1 * width + x1];
+				double angle = angles[y1 * width + x1];
 
-				int x2 = x1 + (int)(cos(angle) * length);
-				int y2 = y1 - (int)(sin(angle) * length);
+				int x2 = x1 + (int)lround(cos(angle) * length);
+				int y2 = y1 - (int)lround(sin(angle) * length);
 
 				int dx = abs(x2 - x1);
 				int dy = abs(y2 - y1);
@@ -288,13 +276,9 @@ namespace $safeprojectname$ {
 
 				int error = dx - dy;
 
-				int width = (int)image_map->Width;
-				int height = (int)image_map->Height;
-
 				for (;;)
 				{
-					if (x1 >= 0 && x1 < width &&
-						y1 >= 0 && y1 < height)
+					if (x1 >= 0 && x1 < width && y1 >= 0 && y1 < height)
 					{
 						image_map->SetPixel(x1, y1, Color::White);
 					}
@@ -323,11 +307,12 @@ namespace $safeprojectname$ {
 
 
 	//****************************** ORIGINAL SEQUENTIAL FREI-CHEN OPERATOR **************************
-	private: void seq_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_dst_edge, Bitmap^ image_dst_line, double* angle_frei_chen)
+	private: void seq_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_edge, Bitmap^ image_line, double* angles)
 	{
 		unsigned int width = image_src->Width;
 		unsigned int height = image_src->Height;
 
+		// проход скользящим окном 3x3 по изображению
 		for (unsigned int y = 0; y < height - 2; y++)
 		{
 			for (unsigned int x = 0; x < width - 2; x++)
@@ -336,7 +321,7 @@ namespace $safeprojectname$ {
 				float b[9];
 				float total_energy = 0.0f;
 
-				// окно 3x3 читаем один раз
+				// считываем значения пикселей в окне 3x3
 				for (int i = 0; i < 3; i++)
 				{
 					for (int j = 0; j < 3; j++)
@@ -352,7 +337,7 @@ namespace $safeprojectname$ {
 				{
 					for (int n = 0; n < 9; n++)
 					{
-						s[k] += v[k][n] * b[n];
+						s[k] += w[k][n] * b[n];
 					}
 
 					total_energy += s[k] * s[k];
@@ -361,28 +346,28 @@ namespace $safeprojectname$ {
 				float energy_edge = s[0] * s[0] + s[1] * s[1] + s[2] * s[2] + s[3] * s[3];
 				float energy_line = s[4] * s[4] + s[5] * s[5] + s[6] * s[6] + s[7] * s[7];
 
-				float stat_edge = 0.0f, stat_line = 0.0f;
+				float F_edge = 0.0f, F_line  = 0.0f;
 
 				if (total_energy > MIN_ENERGY)
 				{
-					stat_edge = energy_edge / total_energy;
-					stat_line = energy_line / total_energy;
+					F_edge = energy_edge / total_energy;
+					F_line = energy_line / total_energy;
 				}
 
-				if (stat_edge > 1.0f) stat_edge = 1.0f;
-				if (stat_line > 1.0f) stat_line = 1.0f;
+				if (F_edge > 1.0f) F_edge = 1.0f;
+				if (F_line > 1.0f) F_line = 1.0f;
 
-				int edge = (int)(stat_edge * 255.0f);
-				int line = (int)(stat_line * 255.0f);
+				int edge = (int)(F_edge * 255.0f);
+				int line = (int)(F_line * 255.0f);
 
-				image_dst_edge->SetPixel(x + 1, y + 1, Color::FromArgb(edge, edge, edge));
-				image_dst_line->SetPixel(x + 1, y + 1, Color::FromArgb(line, line, line));
+				image_edge->SetPixel(x + 1, y + 1, Color::FromArgb(edge, edge, edge));
+				image_line->SetPixel(x + 1, y + 1, Color::FromArgb(line, line, line));
 
 				// градиент
 				float gx = -s[1];
 				float gy = s[0];
 
-				angle_frei_chen[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
+				angles[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
 			}
 		}
 	}
@@ -393,7 +378,7 @@ namespace $safeprojectname$ {
 
 
 		// ****************************** PARALLEL CREATE DIRECTION MAP **************************
-	private: double omp_create_map_direction(Bitmap^ image_map, double* angle_frei_chen)
+	private: double omp_create_map_direction(Bitmap^ image_map, double* angles)
 	{
 		unsigned int width = image_map->Width;
 		unsigned int height = image_map->Height;
@@ -401,6 +386,8 @@ namespace $safeprojectname$ {
 		int length = 2;
 		int step = 3;
 
+		// количество положений скользящего окна 3x3 по изображению с шагом step
+		// step - 1 используется для округления вверх при делении на step
 		int count_x = ((int)width - 2 + step - 1) / step;
 		int count_y = ((int)height - 2 + step - 1) / step;
 
@@ -408,9 +395,8 @@ namespace $safeprojectname$ {
 
 		image_mat image_map_mat = new_image(width, height, cn_grayscale);
 
-		int chank_size = Convert::ToInt32(chunkMapOmpNumericUpDown->Value);
+		int chunk_size = Convert::ToInt32(chunkMapOmpNumericUpDown->Value);
 		int num_threads = Convert::ToInt32(NumThreadsMapOmpComboBox->SelectedItem);
-
 
 		int p;
 		int x, y;
@@ -422,42 +408,42 @@ namespace $safeprojectname$ {
 
 		if (SchedMapOmpComboBox->SelectedIndex == 0)
 		{
-			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, count_y, total_lines, \
-					chank_size, num_threads, image_map_mat, angle_frei_chen) \
-					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
+					chunk_size, num_threads, image_map_mat, angles, count_x) \
+					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2, p)
 			{
-				#pragma omp for schedule(static, chank_size)
-				for (int p = 0; p < total_lines; p++)
+				#pragma omp for schedule(static, chunk_size)
+				for (p = 0; p < total_lines; p++)
 				{
-					int x = (p / count_y) * step;
-					int y = (p % count_y) * step;
+					y = (p / count_x) * step;
+					x = (p % count_x) * step;
 
-					int x1 = x + 1;
-					int y1 = y + 1;
+					x1 = x + 1;
+					y1 = y + 1;
 
 
-					int x2 = x1 + (int)(cos(angle_frei_chen[y1 * width + x1]) * length);
-					int y2 = y1 - (int)(sin(angle_frei_chen[y1 * width + x1]) * length);
+					x2 = x1 + (int)lround(cos(angles[y1 * width + x1]) * length);
+					y2 = y1 - (int)lround(sin(angles[y1 * width + x1]) * length);
 
-					int dx = abs(x2 - x1);
-					int dy = abs(y2 - y1);
+					dx = abs(x2 - x1);
+					dy = abs(y2 - y1);
 
-					int sx = (x1 < x2) ? 1 : -1;
-					int sy = (y1 < y2) ? 1 : -1;
+					sx = (x1 < x2) ? 1 : -1;
+					sy = (y1 < y2) ? 1 : -1;
 
-					int error = dx - dy;
+					error = dx - dy;
 
 					for (;;)
 					{
-						if (x1 >= 0 && x1 < (int)width && y1 >= 0 && y1 < (int)height)
-						{
-							image_map_mat->data[y1 * width + x1] = 255;
+						if (x1 >= 0 && x1 < width && y1 >= 0 && y1 < height)
+						{ 
+							 image_map_mat->data[y1 * width + x1] = 255;
 						}
 
 						if (x1 == x2 && y1 == y2)
 							break;
 
-						int e2 = 2 * error;
+						e2 = 2 * error;
 
 						if (e2 > -dy)
 						{
@@ -476,34 +462,34 @@ namespace $safeprojectname$ {
 		}
 		else if (SchedMapOmpComboBox->SelectedIndex == 1)
 		{
-			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, count_y, total_lines, \
-					chank_size, num_threads, image_map_mat, angle_frei_chen) \
-					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
+					chunk_size, num_threads, image_map_mat, angles, count_x) \
+					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2, p)
 			{
-				#pragma omp for schedule(guided, chank_size)
-				for (int p = 0; p < total_lines; p++)
+				#pragma omp for schedule(guided, chunk_size)
+				for (p = 0; p < total_lines; p++)
 				{
-					int x = (p / count_y) * step;
-					int y = (p % count_y) * step;
+					y = (p / count_x) * step;
+					x = (p % count_x) * step;
 
-					int x1 = x + 1;
-					int y1 = y + 1;
+					x1 = x + 1;
+					y1 = y + 1;
 
 
-					int x2 = x1 + (int)(cos(angle_frei_chen[y1 * width + x1]) * length);
-					int y2 = y1 - (int)(sin(angle_frei_chen[y1 * width + x1]) * length);
+					x2 = x1 + (int)lround(cos(angles[y1 * width + x1]) * length);
+					y2 = y1 - (int)lround(sin(angles[y1 * width + x1]) * length);
 
-					int dx = abs(x2 - x1);
-					int dy = abs(y2 - y1);
+					dx = abs(x2 - x1);
+					dy = abs(y2 - y1);
 
-					int sx = (x1 < x2) ? 1 : -1;
-					int sy = (y1 < y2) ? 1 : -1;
+					sx = (x1 < x2) ? 1 : -1;
+					sy = (y1 < y2) ? 1 : -1;
 
-					int error = dx - dy;
+					error = dx - dy;
 
 					for (;;)
 					{
-						if (x1 >= 0 && x1 < (int)width && y1 >= 0 && y1 < (int)height)
+						if (x1 >= 0 && x1 < width && y1 >= 0 && y1 < height)
 						{
 							image_map_mat->data[y1 * width + x1] = 255;
 						}
@@ -511,7 +497,7 @@ namespace $safeprojectname$ {
 						if (x1 == x2 && y1 == y2)
 							break;
 
-						int e2 = 2 * error;
+						e2 = 2 * error;
 
 						if (e2 > -dy)
 						{
@@ -530,42 +516,42 @@ namespace $safeprojectname$ {
 		}
 		else if (SchedMapOmpComboBox->SelectedIndex == 2)
 		{
-			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, count_y, total_lines, \
-					chank_size, num_threads, image_map_mat, angle_frei_chen) \
-					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
+					chunk_size, num_threads, image_map_mat, angles, count_x) \
+					private(x, y, x1, y1, x2, y2, dx, dy, sx, sy, error, e2, p)
 			{
-				#pragma omp for schedule(dynamic, chank_size)
-				for (int p = 0; p < total_lines; p++)
+				#pragma omp for schedule(dynamic, chunk_size)
+				for (p = 0; p < total_lines; p++)
 				{
-					int x = (p / count_y) * step;
-					int y = (p % count_y) * step;
+					y = (p / count_x) * step;
+					x = (p % count_x) * step;
 
-					int x1 = x + 1;
-					int y1 = y + 1;
+					x1 = x + 1;
+					y1 = y + 1;
 
 
-					int x2 = x1 + (int)(cos(angle_frei_chen[y1 * width + x1]) * length);
-					int y2 = y1 - (int)(sin(angle_frei_chen[y1 * width + x1]) * length);
+					x2 = x1 + (int)lround(cos(angles[y1 * width + x1]) * length);
+					y2 = y1 - (int)lround(sin(angles[y1 * width + x1]) * length);
 
-					int dx = abs(x2 - x1);
-					int dy = abs(y2 - y1);
+					dx = abs(x2 - x1);
+					dy = abs(y2 - y1);
 
-					int sx = (x1 < x2) ? 1 : -1;
-					int sy = (y1 < y2) ? 1 : -1;
+					sx = (x1 < x2) ? 1 : -1;
+					sy = (y1 < y2) ? 1 : -1;
 
-					int error = dx - dy;
+					error = dx - dy;
 
 					for (;;)
 					{
-						if (x1 >= 0 && x1 < (int)width && y1 >= 0 && y1 < (int)height)
+						if (x1 >= 0 && x1 < width && y1 >= 0 && y1 < height)
 						{
-							image_map_mat->data[y1 * width + x1] = 255;
+							 image_map_mat->data[y1 * width + x1] = 255;
 						}
 
 						if (x1 == x2 && y1 == y2)
 							break;
 
-						int e2 = 2 * error;
+						e2 = 2 * error;
 
 						if (e2 > -dy)
 						{
@@ -608,14 +594,14 @@ namespace $safeprojectname$ {
 
 
 	//****************************** PARALLEL OMP FREI-CHEN OPERATOR **************************
-	private: double omp_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_dst_edge, Bitmap^ image_dst_line, double* angle_frei_chen)
+	private: double omp_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_edge, Bitmap^ image_line, double* angles)
 	{
 		unsigned int width = image_src->Width;
 		unsigned int height = image_src->Height;
 
 		image_mat image_src_mat = new_image(width, height, cn_grayscale);
-		image_mat image_dst_edge_mat = new_image(width, height, cn_grayscale);
-		image_mat image_dst_line_mat = new_image(width, height, cn_grayscale);
+		image_mat image_edge_mat = new_image(width, height, cn_grayscale);
+		image_mat image_line_mat = new_image(width, height, cn_grayscale);
 
 		auto start = std::chrono::high_resolution_clock::now();
 
@@ -631,7 +617,7 @@ namespace $safeprojectname$ {
 
 		auto first_transfer_time = std::chrono::duration<double, std::milli>(end - start).count();
 
-		int chank_size = Convert::ToInt32(chunkOperOmpNumericUpDown->Value);
+		int chunk_size = Convert::ToInt32(chunkOperOmpNumericUpDown->Value);
 		int num_threads = Convert::ToInt32(NumThreadsOperOmpComboBox->SelectedItem);
 
 		int total_pixels = (height - 2) * (width - 2);
@@ -640,16 +626,16 @@ namespace $safeprojectname$ {
 		float s[9]; float b[9];
 		float total_energy;
 		float energy_edge, energy_line;
-		float stat_edge, stat_line;
+		float F_edge, F_line;
 		float gx, gy;
 
 		if (SchedOperOmpComboBox->SelectedIndex == 0)
 		{ 
-			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chank_size, v, \
-				image_src_mat,image_dst_edge_mat, image_dst_line_mat, angle_frei_chen) \
-				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, stat_edge, stat_line, gx, gy)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
+				image_src_mat,image_edge_mat, image_line_mat, angles) \
+				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, F_edge, F_line, gx, gy)
 			{
-				#pragma omp for schedule(static, chank_size)
+				#pragma omp for schedule(static, chunk_size)
 				for (p = 0; p < total_pixels; p++)
 				{
 					y = p / (width - 2);
@@ -672,7 +658,7 @@ namespace $safeprojectname$ {
 
 						for (n = 0; n < 9; n++)
 						{
-							s[k] += v[k][n] * b[n];
+							s[k] += w[k][n] * b[n];
 						}
 
 						total_energy += s[k] * s[k];
@@ -681,35 +667,40 @@ namespace $safeprojectname$ {
 					energy_edge = s[0] * s[0] + s[1] * s[1] + s[2] * s[2] + s[3] * s[3];
 					energy_line = s[4] * s[4] + s[5] * s[5] + s[6] * s[6] + s[7] * s[7];
 
-					stat_edge = 0.0f, stat_line = 0.0f;
+					F_edge = 0.0f;
+					F_line = 0.0f;
 
 					if (total_energy > MIN_ENERGY)
 					{
-						stat_edge = energy_edge / total_energy;
-						stat_line = energy_line / total_energy;
+						F_edge = energy_edge / total_energy;
+						F_line = energy_line / total_energy;
 					}
 
-					if (stat_edge > 1.0f) stat_edge = 1.0f;
-					if (stat_line > 1.0f) stat_line = 1.0f;
+					if (F_edge > 1.0f) F_edge = 1.0f;
+					if (F_line > 1.0f) F_line = 1.0f;
 
-					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
+
+					int edge = (int)(F_edge * 255.0f);
+					int line = (int)(F_line * 255.0f);
+
+					image_edge_mat->data[(y + 1) * width + (x + 1)] = edge;
+					image_line_mat->data[(y + 1) * width + (x + 1)] = line;
 
 					// градиент
 					gx = -s[1];
 					gy = s[0];
 
-					angle_frei_chen[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
+					angles[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
 				}
 			}
 		}
 		else if (SchedOperOmpComboBox->SelectedIndex == 1)
 		{
-			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chank_size, v, \
-				image_src_mat,image_dst_edge_mat, image_dst_line_mat, angle_frei_chen) \
-				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, stat_edge, stat_line, gx, gy)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
+				image_src_mat,image_edge_mat, image_line_mat, angles) \
+				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, F_edge, F_line, gx, gy)
 			{
-				#pragma omp for schedule(guided, chank_size)
+				#pragma omp for schedule(guided, chunk_size)
 				for (p = 0; p < total_pixels; p++)
 				{
 					y = p / (width - 2);
@@ -732,7 +723,7 @@ namespace $safeprojectname$ {
 
 						for (n = 0; n < 9; n++)
 						{
-							s[k] += v[k][n] * b[n];
+							s[k] += w[k][n] * b[n];
 						}
 
 						total_energy += s[k] * s[k];
@@ -741,35 +732,39 @@ namespace $safeprojectname$ {
 					energy_edge = s[0] * s[0] + s[1] * s[1] + s[2] * s[2] + s[3] * s[3];
 					energy_line = s[4] * s[4] + s[5] * s[5] + s[6] * s[6] + s[7] * s[7];
 
-					stat_edge = 0.0f, stat_line = 0.0f;
+					F_edge = 0.0f;
+					F_line = 0.0f;
 
 					if (total_energy > MIN_ENERGY)
 					{
-						stat_edge = energy_edge / total_energy;
-						stat_line = energy_line / total_energy;
+						F_edge = energy_edge / total_energy;
+						F_line = energy_line / total_energy;
 					}
 
-					if (stat_edge > 1.0f) stat_edge = 1.0f;
-					if (stat_line > 1.0f) stat_line = 1.0f;
+					if (F_edge > 1.0f) F_edge = 1.0f;
+					if (F_line > 1.0f) F_line = 1.0f;
 
-					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
+					int edge = (int)(F_edge * 255.0f);
+					int line = (int)(F_line * 255.0f);
+
+					image_edge_mat->data[(y + 1) * width + (x + 1)] = edge;
+					image_line_mat->data[(y + 1) * width + (x + 1)] = line;
 
 					// градиент
 					gx = -s[1];
 					gy = s[0];
 
-					angle_frei_chen[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
+					angles[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
 				}
 			}
 		}
 		else if (SchedOperOmpComboBox->SelectedIndex == 2)
 		{
-			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chank_size, v, \
-				image_src_mat,image_dst_edge_mat, image_dst_line_mat, angle_frei_chen) \
-				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, stat_edge, stat_line, gx, gy)
+			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
+				image_src_mat, image_edge_mat, image_line_mat, angles) \
+				private(p, x, y, i, j, k, n, s, b, total_energy, energy_edge, energy_line, F_edge, F_line, gx, gy)
 			{
-				#pragma omp for schedule(dynamic, chank_size)
+				#pragma omp for schedule(dynamic, chunk_size)
 				for (p = 0; p < total_pixels; p++)
 				{
 					y = p / (width - 2);
@@ -792,7 +787,7 @@ namespace $safeprojectname$ {
 
 						for (n = 0; n < 9; n++)
 						{
-							s[k] += v[k][n] * b[n];
+							s[k] += w[k][n] * b[n];
 						}
 
 						total_energy += s[k] * s[k];
@@ -801,25 +796,29 @@ namespace $safeprojectname$ {
 					energy_edge = s[0] * s[0] + s[1] * s[1] + s[2] * s[2] + s[3] * s[3];
 					energy_line = s[4] * s[4] + s[5] * s[5] + s[6] * s[6] + s[7] * s[7];
 
-					stat_edge = 0.0f, stat_line = 0.0f;
+					F_edge = 0.0f;
+					F_line = 0.0f;
 
 					if (total_energy > MIN_ENERGY)
 					{
-						stat_edge = energy_edge / total_energy;
-						stat_line = energy_line / total_energy;
+						F_edge = energy_edge / total_energy;
+						F_line = energy_line / total_energy;
 					}
 
-					if (stat_edge > 1.0f) stat_edge = 1.0f;
-					if (stat_line > 1.0f) stat_line = 1.0f;
+					if (F_edge > 1.0f) F_edge = 1.0f;
+					if (F_line > 1.0f) F_line = 1.0f;
 
-					image_dst_edge_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_edge * 255.0f);
-					image_dst_line_mat->data[(y + 1) * width + (x + 1)] = (int)(stat_line * 255.0f);
+					int edge = (int)(F_edge * 255.0f);
+					int line = (int)(F_line * 255.0f);
+
+					image_edge_mat->data[(y + 1) * width + (x + 1)] = edge;
+					image_line_mat->data[(y + 1) * width + (x + 1)] = line;
 
 					// градиент
 					gx = -s[1];
 					gy = s[0];
 
-					angle_frei_chen[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
+					angles[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
 				}
 			}
 		}
@@ -829,11 +828,11 @@ namespace $safeprojectname$ {
 		{
 			for (unsigned int x = 0; x < width; x++)
 			{
-				int pixel_value_edge = (int)image_dst_edge_mat->data[y * width + x];
-				int pixel_value_line = (int)image_dst_line_mat->data[y * width + x];
+				int pixel_value_edge = (int)image_edge_mat->data[y * width + x];
+				int pixel_value_line = (int)image_line_mat->data[y * width + x];
 
-				image_dst_edge->SetPixel(x, y, Color::FromArgb(pixel_value_edge, pixel_value_edge, pixel_value_edge));
-				image_dst_line->SetPixel(x, y, Color::FromArgb(pixel_value_line, pixel_value_line, pixel_value_line));
+				image_edge->SetPixel(x, y, Color::FromArgb(pixel_value_edge, pixel_value_edge, pixel_value_edge));
+				image_line->SetPixel(x, y, Color::FromArgb(pixel_value_line, pixel_value_line, pixel_value_line));
 			}
 		}
 		end = std::chrono::high_resolution_clock::now();
@@ -845,8 +844,8 @@ namespace $safeprojectname$ {
 		label14->Text = "Bitmap transfer (operator) time: " + System::String::Format("{0:F4}", time / 1000.0) + " s";
 
 		free_image(image_src_mat);
-		free_image(image_dst_edge_mat);
-		free_image(image_dst_line_mat);
+		free_image(image_edge_mat);
+		free_image(image_line_mat);
 
 		return time;
 	}
