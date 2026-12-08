@@ -237,6 +237,9 @@ namespace $safeprojectname$ {
 	private: System::Windows::Forms::Label^ totalThreadsForImageMapLabel;
 	private: System::Windows::Forms::Label^ dataTransferCudaOperLabel;
 	private: System::Windows::Forms::Label^ dataTransferCudaMapLabel;
+private: System::Windows::Forms::Label^ BitmapTransferSeqlabel;
+private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
+
 
 
 
@@ -248,10 +251,12 @@ namespace $safeprojectname$ {
 
 
 		   // ****************************** ORIGINAL SEQUENTIAL CREATE DIRECTION MAP **************************
-	private: void seq_create_map_direction(Bitmap^ image_map, double* angles)
+	private: double seq_create_map_direction(Bitmap^ image_map, double* angles)
 	{
 		unsigned int width = image_map->Width;
 		unsigned int height = image_map->Height;
+
+		image_mat image_map_mat = new_image(width, height, cn_grayscale);
 
 		int length = 2;
 		int step = 3;
@@ -280,7 +285,7 @@ namespace $safeprojectname$ {
 				{
 					if (x1 >= 0 && x1 < width && y1 >= 0 && y1 < height)
 					{
-						image_map->SetPixel(x1, y1, Color::White);
+						image_map_mat->data[y1 * width + x1] = 255;
 					}
 
 					if (x1 == x2 && y1 == y2)
@@ -302,15 +307,55 @@ namespace $safeprojectname$ {
 				}
 			}
 		}
+
+
+		auto start = std::chrono::high_resolution_clock::now();
+
+		// Переносим результат в Bitmap
+		for (unsigned int y = 0; y < height; y++)
+		{
+			for (unsigned int x = 0; x < width; x++)
+			{
+				int pixel_value = (int)image_map_mat->data[y * width + x];
+				image_map->SetPixel(x, y, Color::FromArgb(pixel_value, pixel_value, pixel_value));
+			}
+		}
+
+		auto end = std::chrono::high_resolution_clock::now();
+		double time = std::chrono::duration<double, std::milli>(end - start).count();
+
+		transferBitmapSeqMapLabel->Text = "Bitmap transfer (direction map) time: " + System::String::Format("{0:F4}", time / 1000.0) + " s";
+
+		free_image(image_map_mat);
+
+		return time;
 	}
 
 
 
 	//****************************** ORIGINAL SEQUENTIAL FREI-CHEN OPERATOR **************************
-	private: void seq_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_edge, Bitmap^ image_line, double* angles)
+	private: double seq_operator_frei_chen(Bitmap^ image_src, Bitmap^ image_edge, Bitmap^ image_line, double* angles)
 	{
 		unsigned int width = image_src->Width;
 		unsigned int height = image_src->Height;
+
+		image_mat image_src_mat = new_image(width, height, cn_grayscale);
+		image_mat image_edge_mat = new_image(width, height, cn_grayscale);
+		image_mat image_line_mat = new_image(width, height, cn_grayscale);
+
+		auto start = std::chrono::high_resolution_clock::now();
+
+		for (unsigned int y = 0; y < height; y++)
+		{
+			for (unsigned int x = 0; x < width; x++)
+			{
+				image_src_mat->data[y * width + x] = (unsigned char)image_src->GetPixel(x, y).R;
+			}
+		}
+
+		auto end = std::chrono::high_resolution_clock::now();
+
+		auto first_transfer_time = std::chrono::duration<double, std::milli>(end - start).count();
 
 		// проход скользящим окном 3x3 по изображению
 		for (unsigned int y = 0; y < height - 2; y++)
@@ -326,9 +371,7 @@ namespace $safeprojectname$ {
 				{
 					for (int j = 0; j < 3; j++)
 					{
-						Color pixel = image_src->GetPixel(x + j, y + i);
-						float p = pixel.R;
-						b[i * 3 + j] = p;
+						b[i * 3 + j] = (float)image_src_mat->data[(y + i) * width + (x + j)];
 					}
 				}
 
@@ -360,8 +403,8 @@ namespace $safeprojectname$ {
 				int edge = (int)(F_edge * 255.0f);
 				int line = (int)(F_line * 255.0f);
 
-				image_edge->SetPixel(x + 1, y + 1, Color::FromArgb(edge, edge, edge));
-				image_line->SetPixel(x + 1, y + 1, Color::FromArgb(line, line, line));
+				image_edge_mat->data[(y + 1) * width + (x + 1)] = edge;
+				image_line_mat->data[(y + 1) * width + (x + 1)] = line;
 
 				// градиент
 				float gx = -s[1];
@@ -370,6 +413,32 @@ namespace $safeprojectname$ {
 				angles[(y + 1) * width + (x + 1)] = atan2f(gy, gx);
 			}
 		}
+
+		start = std::chrono::high_resolution_clock::now();
+		for (unsigned int y = 0; y < height; y++)
+		{
+			for (unsigned int x = 0; x < width; x++)
+			{
+				int pixel_value_edge = (int)image_edge_mat->data[y * width + x];
+				int pixel_value_line = (int)image_line_mat->data[y * width + x];
+
+				image_edge->SetPixel(x, y, Color::FromArgb(pixel_value_edge, pixel_value_edge, pixel_value_edge));
+				image_line->SetPixel(x, y, Color::FromArgb(pixel_value_line, pixel_value_line, pixel_value_line));
+			}
+		}
+		end = std::chrono::high_resolution_clock::now();
+
+		double second_transfer_time = std::chrono::duration<double, std::milli>(end - start).count();
+
+		double time = first_transfer_time + second_transfer_time;
+
+		BitmapTransferSeqlabel->Text = "Bitmap transfer (operator) time: " + System::String::Format("{0:F4}", time / 1000.0) + " s";
+
+		free_image(image_src_mat);
+		free_image(image_edge_mat);
+		free_image(image_line_mat);
+
+		return time;
 	}
 
 
@@ -1048,6 +1117,8 @@ namespace $safeprojectname$ {
 			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->resultsLabel = (gcnew System::Windows::Forms::Label());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->transferBitmapSeqMapLabel = (gcnew System::Windows::Forms::Label());
+			this->BitmapTransferSeqlabel = (gcnew System::Windows::Forms::Label());
 			this->dataTransferCudaMapLabel = (gcnew System::Windows::Forms::Label());
 			this->dataTransferCudaOperLabel = (gcnew System::Windows::Forms::Label());
 			this->label17 = (gcnew System::Windows::Forms::Label());
@@ -1347,6 +1418,8 @@ namespace $safeprojectname$ {
 			// panel1
 			// 
 			this->panel1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->panel1->Controls->Add(this->transferBitmapSeqMapLabel);
+			this->panel1->Controls->Add(this->BitmapTransferSeqlabel);
 			this->panel1->Controls->Add(this->dataTransferCudaMapLabel);
 			this->panel1->Controls->Add(this->dataTransferCudaOperLabel);
 			this->panel1->Controls->Add(this->label17);
@@ -1359,6 +1432,22 @@ namespace $safeprojectname$ {
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(749, 216);
 			this->panel1->TabIndex = 24;
+			// 
+			// transferBitmapSeqMapLabel
+			// 
+			this->transferBitmapSeqMapLabel->AutoSize = true;
+			this->transferBitmapSeqMapLabel->Location = System::Drawing::Point(449, 32);
+			this->transferBitmapSeqMapLabel->Name = L"transferBitmapSeqMapLabel";
+			this->transferBitmapSeqMapLabel->Size = System::Drawing::Size(0, 16);
+			this->transferBitmapSeqMapLabel->TabIndex = 18;
+			// 
+			// BitmapTransferSeqlabel
+			// 
+			this->BitmapTransferSeqlabel->AutoSize = true;
+			this->BitmapTransferSeqlabel->Location = System::Drawing::Point(477, 14);
+			this->BitmapTransferSeqlabel->Name = L"BitmapTransferSeqlabel";
+			this->BitmapTransferSeqlabel->Size = System::Drawing::Size(0, 16);
+			this->BitmapTransferSeqlabel->TabIndex = 17;
 			// 
 			// dataTransferCudaMapLabel
 			// 
@@ -1767,7 +1856,7 @@ namespace $safeprojectname$ {
 			this->MainMenuStrip = this->menuStrip1;
 			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"MyForm";
-			this->Text = L"MyForm";
+			this->Text = L"Frei-Chen";
 			this->Load += gcnew System::EventHandler(this, &MyForm::MyForm_Load);
 			this->menuStrip1->ResumeLayout(false);
 			this->menuStrip1->PerformLayout();
@@ -1867,10 +1956,14 @@ namespace $safeprojectname$ {
 private: System::Void openToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	 openFileDialog1->Filter = "Images (bmp, jpg, jpeg, png) |* .jpg; *.bmp; *.jpeg; *.png";
 	 openFileDialog1->Title = "Select image file";
-	 if (openFileDialog1->ShowDialog() == System::Windows::Forms::DialogResult::OK)
+
+
+	 if (openFileDialog1->ShowDialog() != System::Windows::Forms::DialogResult::OK)
 	 {
-		 imageOriginalPictureBox->Image = Bitmap::FromFile(openFileDialog1 -> FileName);
+		 return;
 	 }
+
+	  imageOriginalPictureBox->Image = Bitmap::FromFile(openFileDialog1 -> FileName);
 
 	 orignalImageLabel->Text = "Original Image (" + imageOriginalPictureBox->Image->Width + "x" + imageOriginalPictureBox->Image->Height + ")";
 	
@@ -1903,19 +1996,23 @@ private: System::Void saveToolStripMenuItem_Click(System::Object^ sender, System
 			imageMapPictureBox->Image != nullptr)
 		{
 			Bitmap^ bitmap = gcnew Bitmap(imageEdgePictureBox->Image);
-			bitmap->Save(saveFileDialog1->FileName);
-
-			Bitmap^ bitmap2 = gcnew Bitmap(imageLinePictureBox->Image);
 			String^ path = System::IO::Path::Combine(
 				System::IO::Path::GetDirectoryName(saveFileDialog1->FileName),
-				System::IO::Path::GetFileNameWithoutExtension(saveFileDialog1->FileName) + "_2" +
+				System::IO::Path::GetFileNameWithoutExtension(saveFileDialog1->FileName) + "_edge" +
 				System::IO::Path::GetExtension(saveFileDialog1->FileName));
-			bitmap2->Save(path);
+			bitmap->Save(path);
+
+			Bitmap^ bitmap2 = gcnew Bitmap(imageLinePictureBox->Image);
+			String^ path1 = System::IO::Path::Combine(
+				System::IO::Path::GetDirectoryName(saveFileDialog1->FileName),
+				System::IO::Path::GetFileNameWithoutExtension(saveFileDialog1->FileName) + "_line" +
+				System::IO::Path::GetExtension(saveFileDialog1->FileName));
+			bitmap2->Save(path1);
 
 			Bitmap^ bitmap3 = gcnew Bitmap(imageMapPictureBox->Image);
 			String^ path3 = System::IO::Path::Combine(
 				System::IO::Path::GetDirectoryName(saveFileDialog1->FileName),
-				System::IO::Path::GetFileNameWithoutExtension(saveFileDialog1->FileName) + "_3" +
+				System::IO::Path::GetFileNameWithoutExtension(saveFileDialog1->FileName) + "_map" +
 				System::IO::Path::GetExtension(saveFileDialog1->FileName));
 			bitmap3->Save(path3);
 		}
@@ -1947,6 +2044,7 @@ private: System::Void Calculate_Sequences_Click(System::Object^ sender, System::
 	Bitmap^ image_dst_edge = gcnew Bitmap(image_src->Width, image_src->Height);
 	Bitmap^ image_dst_line = gcnew Bitmap(image_src->Width, image_src->Height);
 
+	// Создание изображения для отображения карты направлений
 	Bitmap^ image_map_direction = gcnew Bitmap(image_src->Width, image_src->Height);
 	for (unsigned int y = 0; y < image_src->Height; y++)
 	{
@@ -1958,19 +2056,22 @@ private: System::Void Calculate_Sequences_Click(System::Object^ sender, System::
 
 	double* angle_frei_chen = (double*)malloc(image_src->Width * image_src->Height * sizeof(double));
 
+	// Вызов функции seq_operator_frei_chen и измерение времени выполнения
 	auto start = std::chrono::high_resolution_clock::now();
-	seq_operator_frei_chen(image_src, image_dst_edge, image_dst_line, angle_frei_chen);
+	double transfer_time_operator_frei_chen = seq_operator_frei_chen(image_src, image_dst_edge, image_dst_line, angle_frei_chen);
 	auto end = std::chrono::high_resolution_clock::now();
 	double time = std::chrono::duration<double, std::milli>(end - start).count();
 
+	// Вызов функции seq_create_map_direction и измерение времени выполнения
 	start = std::chrono::high_resolution_clock::now();
-	seq_create_map_direction(image_map_direction, angle_frei_chen);
+	double transfer_time_create_map = seq_create_map_direction(image_map_direction, angle_frei_chen);
 	end = std::chrono::high_resolution_clock::now();
 	double time_create_map = std::chrono::duration<double, std::milli>(end - start).count();
 
-	timeOriginalOperLabel->Text = "Time Original (oper.): " + System::String::Format("{0:F4}", time / 1000.0) + " s;\n"
-		+ "Time Create Map Direction: " + System::String::Format("{0:F4}", time_create_map / 1000.0) + " s";
+	timeOriginalOperLabel->Text = "Time Original (oper.): " + System::String::Format("{0:F4}", (time - transfer_time_operator_frei_chen) / 1000.0) + " s;\n"
+		+ "Time Create Map Direction: " + System::String::Format("{0:F4}", (time_create_map - transfer_time_create_map) / 1000.0) + " s";
 
+	// Отображение результатов в PictureBox
 	imageEdgePictureBox->Image = image_dst_edge;
 	imageLinePictureBox->Image = image_dst_line;
 	imageMapPictureBox->Image = image_map_direction;
@@ -1989,6 +2090,7 @@ private: System::Void Calculate_OMP_Click(System::Object^ sender, System::EventA
 	Bitmap^ image_dst_edge = gcnew Bitmap(image_src->Width, image_src->Height);
 	Bitmap^ image_dst_line = gcnew Bitmap(image_src->Width, image_src->Height);
 
+	// Создание изображения для отображения карты направлений
 	Bitmap^ image_map_direction = gcnew Bitmap(image_src->Width, image_src->Height);
 	for (unsigned int y = 0; y < image_src->Height; y++)
 	{
@@ -1998,12 +2100,14 @@ private: System::Void Calculate_OMP_Click(System::Object^ sender, System::EventA
 		}
 	}
 
+	// Выполнение параллельного вычисления Фрай-Чена с использованием OpenMP
 	double* angle_frei_chen = (double*)malloc(image_src->Width * image_src->Height * sizeof(double));
 	auto start = std::chrono::high_resolution_clock::now();
 	double transfer_time_operator_frei_chen = omp_operator_frei_chen(image_src, image_dst_edge, image_dst_line, angle_frei_chen);
 	auto end = std::chrono::high_resolution_clock::now();
 	double time_operator = std::chrono::duration<double, std::milli>(end - start).count();
 
+	// Создание карты направлений с использованием OpenMP
 	start = std::chrono::high_resolution_clock::now();
 	double transfer_time_create_map = omp_create_map_direction(image_map_direction, angle_frei_chen);
 	end = std::chrono::high_resolution_clock::now();
@@ -2012,6 +2116,7 @@ private: System::Void Calculate_OMP_Click(System::Object^ sender, System::EventA
 	timeOMPOperLabel->Text = "Time OMP (oper.): " + System::String::Format("{0:F4}", (time_operator - transfer_time_operator_frei_chen) / 1000.0) + " s;\n"
 		+ "Time Create Map Direction OMP: " + System::String::Format("{0:F4}", (time_create_map - transfer_time_create_map) / 1000.0) + " s";
 
+	// Отображение результатов в PictureBox
 	imageEdgePictureBox->Image = image_dst_edge;
 	imageLinePictureBox->Image = image_dst_line;
 	imageMapPictureBox->Image = image_map_direction;
@@ -2030,6 +2135,7 @@ private: System::Void Calculate_CUDA_Click(System::Object^ sender, System::Event
 	Bitmap^ image_dst_edge = gcnew Bitmap(image_src->Width, image_src->Height);
 	Bitmap^ image_dst_line = gcnew Bitmap(image_src->Width, image_src->Height);
 
+	// Создание изображения для отображения карты направлений
 	Bitmap^ image_map_direction = gcnew Bitmap(image_src->Width, image_src->Height);
 
 	for (unsigned int y = 0; y < image_src->Height; y++)
@@ -2043,11 +2149,13 @@ private: System::Void Calculate_CUDA_Click(System::Object^ sender, System::Event
 	
 	double* angle_frei_chen = (double*)calloc((size_t)image_src->Width * image_src->Height, sizeof(double));
 	
+	// Вызов функции cuda_operator_frei_chen и измерение времени выполнения
 	auto start = std::chrono::high_resolution_clock::now();
 	float transfer_time_operator_frei_chen = cuda_operator_frei_chen(image_src, image_dst_edge, image_dst_line, angle_frei_chen);
 	auto end = std::chrono::high_resolution_clock::now();
 	double time_operator = std::chrono::duration<double, std::milli>(end - start).count();
 	
+	// Вызов функции cuda_create_map_direction и измерение времени выполнения
 	start = std::chrono::high_resolution_clock::now();
 	float transfer_time_create_map = cuda_create_map_direction(image_map_direction, angle_frei_chen);
 	end = std::chrono::high_resolution_clock::now();
@@ -2059,6 +2167,7 @@ private: System::Void Calculate_CUDA_Click(System::Object^ sender, System::Event
 	dataTransferCudaOperLabel->Text = "Data transfer to/from device (operator) time: " + System::String::Format("{0:F4}", (time_operator - transfer_time_operator_frei_chen) / 1000.0) + " s";
 	dataTransferCudaMapLabel->Text = "Data transfer to/from device (map) time: " + System::String::Format("{0:F4}", (time_create_map - transfer_time_create_map) / 1000.0) + " s";
 
+	// Отображение результатов в PictureBox
 	imageEdgePictureBox->Image = image_dst_edge;
 	imageLinePictureBox->Image = image_dst_line;
 	imageMapPictureBox->Image = image_map_direction;

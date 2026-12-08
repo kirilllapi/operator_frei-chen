@@ -20,5 +20,3 @@ void print_log(const char* message)
     fprintf(stdout, "%s\n", message);
 }
 
-
-

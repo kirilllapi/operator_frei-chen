@@ -1,46 +1,48 @@
 ﻿  MyForm.cpp
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(281,24): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(286,24): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(281,49): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(286,49): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(438,25): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(507,25): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(438,50): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(507,50): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(492,25): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(561,25): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(492,50): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(561,50): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(546,25): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(615,25): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(546,50): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(615,50): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1951,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2049,29): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1953,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2051,30): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1993,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2095,29): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(1995,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2097,30): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2035,29): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2141,29): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
-C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2037,30): warning C4018: '<': signed/unsigned mismatch
+C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.h(2143,30): warning C4018: '<': signed/unsigned mismatch
   (compiling source file 'MyForm.cpp')
   
 C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\WinFormsFreiChen\MyForm.cpp(8,6): warning C4829: Possibly incorrect parameters to function main. Consider 'int main(Platform::Array<Platform::String^>^ argv)'
+  log.cpp
+  Generating Code...
   image_mat.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
   WinFormsFreiChen.vcxproj -> C:\Users\vebst\Desktop\Радик\Магистратура\1 СЕМЕСТР\КУРСАЧ\operator_frei-chen\vs_project\frei-chen\x64\Debug\WinFormsFreiChen.exe

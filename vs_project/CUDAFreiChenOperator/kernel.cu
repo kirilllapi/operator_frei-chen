@@ -12,11 +12,11 @@
 #define K_AVG 0.33333333f
 
 
-// Маски Frei-Chen в памяти GPU
+// Ядра Frei-Chen в памяти GPU
 __constant__ float device_w[9][9];
 
 
-// Маски Frei-Chen на CPU
+// Ядра Frei-Chen
 static const float w[9][9] = {
 
     // W1
@@ -163,6 +163,7 @@ __global__ void kernel_frei_chen(const unsigned char* image_src, unsigned char* 
     }
 }
 
+// CUDA-ядро построения карты направлений
 __global__ void kernel_direction_map(unsigned char* image_map, const double* angles, int width, int height, int count_x, int count_y)
 {
     int step = 3;
@@ -241,6 +242,7 @@ int cuda_create_map_direction(unsigned char* image_map, double* angles, int widt
 
 	int step = 3;
 
+	// Вычисление количества блоков и потоков
     int count_x = (width - step) / step + 1;
     int count_y = (height - step) / step + 1;
 
@@ -312,6 +314,7 @@ int cuda_operator_frei_chen(const unsigned char* image_src, unsigned char* image
 
     cudaError_t error = cudaSuccess;
 
+	// Вычисление количества блоков и потоков
 	int threads_z = 9; // Количество масок Frei-Chen
     dim3 threads(threads_x, threads_y, threads_z);
     dim3 blocks((width - 2 + threads.x - 1) / threads.x, (height - 2 + threads.y - 1) / threads.y, 1);
