@@ -23,6 +23,7 @@ namespace $safeprojectname$ {
 	#define K_AVG 0.33333333f   // 1/3          W9
 
 
+	// Сверточные ядра
 	static const float w[9][9] = {
 
 		// W1 - ISOTROPIC AVERAGE GRADIENT
@@ -475,6 +476,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 		int sx, sy;
 		int error, e2;
 
+		// static
 		if (SchedMapOmpComboBox->SelectedIndex == 0)
 		{
 			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
@@ -529,6 +531,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 				}
 			}
 		}
+		// guided
 		else if (SchedMapOmpComboBox->SelectedIndex == 1)
 		{
 			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
@@ -583,6 +586,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 				}
 			}
 		}
+		// dynamic
 		else if (SchedMapOmpComboBox->SelectedIndex == 2)
 		{
 			#pragma omp parallel num_threads(num_threads) default(none) shared(width, height, length, step, total_lines, \
@@ -674,6 +678,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 
 		auto start = std::chrono::high_resolution_clock::now();
 
+		// перенос из bitmap в собственную структуру
 		for (unsigned int y = 0; y < height; y++)
 		{
 			for (unsigned int x = 0; x < width; x++)
@@ -698,6 +703,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 		float F_edge, F_line;
 		float gx, gy;
 
+		// static
 		if (SchedOperOmpComboBox->SelectedIndex == 0)
 		{ 
 			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
@@ -763,6 +769,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 				}
 			}
 		}
+		// guided
 		else if (SchedOperOmpComboBox->SelectedIndex == 1)
 		{
 			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
@@ -827,6 +834,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 				}
 			}
 		}
+		// dynamic
 		else if (SchedOperOmpComboBox->SelectedIndex == 2)
 		{
 			#pragma omp parallel num_threads(num_threads) default(none) shared(total_pixels, width, chunk_size, w, \
@@ -892,6 +900,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 			}
 		}
 
+		// Обратный перенос в bitmap для отрисовки на интерфейсе
 		start = std::chrono::high_resolution_clock::now();
 		for (unsigned int y = 0; y < height; y++)
 		{
@@ -948,6 +957,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 			return 0.0;
 		}
 
+		// Вызов функции запуска cuda ядра
 		//////////////////////////////////////////
 		map_direction_data* result = run_cuda(&map_data);
 		//////////////////////////////////////////
@@ -1018,6 +1028,7 @@ private: System::Windows::Forms::Label^ transferBitmapSeqMapLabel;
 			return 0.0;
 		}
 
+		// Вызов функции запуска cuda ядра
 		//////////////////////////////////////////
 		frei_chen_data* result = run_cuda(&operator_data);
 		//////////////////////////////////////////
